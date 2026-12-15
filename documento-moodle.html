@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Na Linha da Incerteza: Risco Indutivo de Heather Douglas e a Descoberta da Relação entre Zika Vírus e Microcefalia</title>
+  <style>
+    /* =====================================================================
+       FORMATAÇÃO ABNT (NBR 14724:2011 • NBR 6024:2012 • NBR 6028:2021
+       • NBR 10520:2023 • NBR 6023:2018)
+       ===================================================================== */
+    @page {
+      size: A4 portrait;
+      margin: 3cm 2cm 2cm 3cm;
+      @top-right {
+        content: counter(page);
+        font-family: Arial, Helvetica, sans-serif;
+        font-size: 10pt;
+        color: #000000;
+        vertical-align: bottom;
+        padding-bottom: 0.4cm;
+      }
+    }
+
+    @page :first {
+      @top-right {
+        content: normal;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+      color: #000000;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Visualização confortável em tela simulando folha A4 com margens ABNT */
+    @media screen {
+      body {
+        background: #e9e9e9;
+        padding: 24px 16px;
+      }
+      .abnt-page {
+        max-width: 21cm;
+        margin: 0 auto;
+        background: #ffffff;
+        padding: 3cm 2cm 2cm 3cm;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.14);
+      }
+    }
+
+    @media print {
+      .abnt-page {
+        padding: 0;
+        margin: 0;
+        max-width: none;
+        box-shadow: none;
+      }
+    }
+
+    /* Cabeçalho pré-textual (formato artigo/relatório técnico ABNT, sem capa separada) */
+    .abnt-header {
+      margin-bottom: 18pt;
+    }
+
+    .abnt-kicker {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: center;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 0 0 12pt;
+    }
+
+    h1.abnt-title {
+      font-size: 12pt;
+      line-height: 1.25;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+      margin: 0 0 12pt;
+    }
+
+    .abnt-author {
+      font-size: 11pt;
+      line-height: 1.25;
+      text-align: right;
+      margin: 0 0 12pt;
+    }
+
+    .abnt-author strong {
+      font-weight: 700;
+    }
+
+    .abnt-meta-note {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: left;
+      border-top: 0.75pt solid #000000;
+      border-bottom: 0.75pt solid #000000;
+      padding: 6pt 0;
+      margin: 0 0 14pt;
+    }
+
+    /* Resumo e Palavras-chave (NBR 6028:2021) */
+    .abnt-abstract {
+      margin: 0 0 16pt;
+    }
+
+    .abnt-abstract-title {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      line-height: 1.5;
+      margin: 0 0 6pt;
+    }
+
+    .abnt-abstract p {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: justify;
+      text-indent: 0;
+      margin: 0 0 6pt;
+    }
+
+    .abnt-keywords {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: left;
+      text-indent: 0;
+      margin: 0;
+    }
+
+    /* Seções numeradas (NBR 6024:2012) — indicativo sem ponto final + 1 espaço */
+    h2 {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      line-height: 1.5;
+      margin: 18pt 0 10pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    h3 {
+      font-size: 12pt;
+      font-weight: 700;
+      text-transform: none;
+      text-align: left;
+      line-height: 1.5;
+      margin: 14pt 0 6pt;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    /* Parágrafos textuais (NBR 14724: recuo 1,25 cm, justificado, entrelinha 1,5) */
+    p.body-p {
+      margin: 0;
+      text-align: justify;
+      text-indent: 1.25cm;
+      line-height: 1.5;
+      orphans: 3;
+      widows: 3;
+    }
+
+    p.body-p + p.body-p {
+      margin-top: 0;
+    }
+
+    /* Alíneas (NBR 6024:2012 — recuo 1,25 cm, letras minúsculas seguidas de parêntese) */
+    ol.abnt-alineas {
+      margin: 6pt 0 10pt;
+      padding-left: 1.85cm;
+      list-style-type: lower-alpha;
+    }
+
+    ol.abnt-alineas li {
+      text-align: justify;
+      line-height: 1.5;
+      margin-bottom: 3pt;
+      padding-left: 2pt;
+    }
+
+    ol.abnt-alineas li::marker {
+      content: counter(list-item, lower-alpha) ") ";
+    }
+
+    /* Citação direta longa / nota destacada (> 3 linhas: recuo 4 cm, fonte 10 pt, simples) */
+    blockquote.abnt-quote {
+      margin: 10pt 0 10pt 4cm;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: justify;
+    }
+
+    /* Ilustrações e Quadros (NBR 14724: título acima e fonte abaixo em 10 pt simples) */
+    figure.abnt-figure,
+    div.abnt-quadro-wrap {
+      margin: 14pt 0;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    div.abnt-quadro-wrap.start-page {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .abnt-cap {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: left;
+      margin: 0 0 5pt;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .abnt-cap strong {
+      font-weight: 700;
+    }
+
+    .abnt-source {
+      font-size: 10pt;
+      line-height: 1.15;
+      text-align: left;
+      margin: 5pt 0 0;
+      break-before: avoid;
+      page-break-before: avoid;
+    }
+
+    .abnt-diagram-box {
+      border: 0.75pt solid #000000;
+      padding: 8pt 10pt;
+      background: #ffffff;
+      text-align: center;
+    }
+
+    /* Quadros ABNT (bordas fechadas nos quatro lados, fonte 10 pt ou menor para ajuste sem quebra, simples) */
+    table.abnt-quadro {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 9.5pt;
+      line-height: 1.13;
+      margin: 0;
+    }
+
+    table.abnt-quadro.q-compact {
+      font-size: 8.7pt;
+      line-height: 1.09;
+    }
+
+    table.abnt-quadro th,
+    table.abnt-quadro td {
+      border: 0.75pt solid #000000;
+      padding: 3.5pt 5pt;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    table.abnt-quadro.q-compact th,
+    table.abnt-quadro.q-compact td {
+      padding: 2.6pt 4.5pt;
+    }
+
+    table.abnt-quadro th {
+      background: #ececec;
+      font-weight: 700;
+      color: #000000;
+    }
+
+    table.abnt-quadro tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Referências (NBR 6023:2018 — título centralizado sem número, alinhadas à esquerda, simples, 1 espaço entre elas) */
+    h2.abnt-refs-title {
+      text-align: center;
+      margin: 20pt 0 12pt;
+    }
+
+    .abnt-refs p {
+      font-size: 12pt;
+      line-height: 1.15;
+      text-align: left;
+      text-indent: 0;
+      margin: 0 0 12pt;
+      break-inside: avoid;
+    }
+
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 10pt;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <article class="abnt-page">
+    <header class="abnt-header">
+      <div class="abnt-kicker">Prática como Componente Curricular (PCC) • Filosofia da Ciência • Opção A</div>
+      <h1 class="abnt-title">
+        Na Linha da Incerteza: o risco indutivo de Heather Douglas e a descoberta da relação entre Zika vírus e microcefalia no Ensino Médio
+      </h1>
+      <div class="abnt-author">
+        <strong>Joel João Medeiros Filho</strong>
+      </div>
+      <div class="abnt-meta-note">
+        <strong>Recurso didático associado:</strong> jogo narrativo interativo autossuficiente em arquivo único (<code>na-linha-da-incerteza.html</code>) • <strong>Público-alvo:</strong> estudantes do Ensino Médio.
+      </div>
+    </header>
+
+    <section class="abnt-abstract" aria-label="Resumo">
+      <div class="abnt-abstract-title">Resumo</div>
+      <p>
+        Este documento apresenta a fundamentação filosófica, histórica e didática do jogo narrativo interativo <em>Na Linha da Incerteza: Zika, Evidência e Risco Indutivo</em> (<code>na-linha-da-incerteza.html</code>), elaborado para o ensino de Filosofia da Ciência no Ensino Médio. Tomando como estudo de caso a descoberta brasileira da relação causal entre o vírus Zika (ZIKV) e a microcefalia (2015–2016), o recurso operacionaliza a teoria do risco indutivo de Heather Douglas (2000, 2009), contrastando o erro Tipo I (falso positivo), o erro Tipo II (falso negativo) e a fronteira normativa entre o papel indireto (legítimo) e o papel direto (ilegítimo) dos valores não-epistêmicos na ciência. Organizado em oito capítulos com minijogos investigativos distintos, prontuários clínicos, relatos entre personagens, síntese de voz, salvamento local automático e dossiê escolar imprimível, o simulador também evidencia os custos regulatórios assumidos pelo Ministério da Saúde e órgãos públicos diante da incerteza científica.
+      </p>
+      <p class="abnt-keywords">
+        <strong>Palavras-chave:</strong> risco indutivo; Heather Douglas; Filosofia da Ciência; vírus Zika; ensino de filosofia.
+      </p>
+    </section>
+
+    <h2>1 APRESENTAÇÃO DO RECURSO DIDÁTICO</h2>
+    <p class="body-p">
+      Para tornar a Filosofia da Ciência concreta, investigativa e acessível a estudantes do Ensino Médio, desenvolveu-se o jogo narrativo interativo <em>Na Linha da Incerteza: Zika, Evidência e Risco Indutivo</em>. Construído em um único arquivo HTML autossuficiente (<code>na-linha-da-incerteza.html</code>), o recurso funciona integralmente sem conexão com a internet ou servidores externos, executando-se diretamente em navegadores de computadores escolares, projetores ou dispositivos móveis.
+    </p>
+    <p class="body-p">
+      A narrativa acompanha uma cronologia contínua em oito capítulos ambientados entre outubro de 2015 e o pós-emergência de 2016, conduzida por um elenco recorrente — Dra. Helena (neuropediatra em Recife), Dra. Adriana Melo (obstetra em Campina Grande), Dra. Beatriz (virologista na Fiocruz-RJ), Prof. Renato (metodologista inicialmente adepto da ciência livre de valores), Cadu (gestor de orçamento público), Mariana (jornalista científica) e Dona Lúcia (avó representando as famílias afetadas). Cada personagem conta com ficha explicativa interativa na abertura, encenação em diálogo de dois personagens no palco e síntese vocal diferenciada sincronizada com a exibição do texto.
+    </p>
+    <p class="body-p">
+      Ao longo da jornada, o estudante administra quatro indicadores interdependentes — <em>Rigor Epistêmico</em>, <em>Proteção à Saúde</em>, <em>Orçamento</em> e <em>Confiança Pública</em> — enquanto analisa prontuários clínicos reais com informações-chave destacadas, relatos entre personagens e oito atividades interativas distintas na mesa de investigação. Os botões de decisão exibem pistas estritamente operacionais (sem antecipar a classificação filosófica), reservando a análise sob a lente de Heather Douglas para o painel de desfecho pós-decisão. As escolhas podem ser tomadas a qualquer momento; contudo, decidir completamente às cegas (sem consultar nenhuma prova disponível na mesa) incorre em penalidade epistêmica (−10 em Rigor) e reação crítica do elenco, distinguindo incerteza inevitável de negligência epistêmica.
+    </p>
+    <p class="body-p">
+      Para apoiar o trabalho docente, o recurso inclui salvamento automático em <code>localStorage</code> (permitindo retomar o capítulo em outra aula), menu lateral com <em>Caderno Filosófico</em> (incluindo glossário diferenciando <em>estudo de coorte</em> e <em>ponto de corte</em>), <em>Histórico da Partida</em> e <em>Fontes</em>, além de um <em>Dossiê Epistêmico Final</em> imprimível em PDF com identificação do estudante (Nome, Turma e Data), mapa bidimensional de perfil, tabela de decisões, questão dissertativa guiada e anotações do caderno.
+    </p>
+
+    <h2>2 O RISCO INDUTIVO EM HEATHER DOUGLAS</h2>
+    <p class="body-p">
+      A ciência empírica opera fundamentalmente por indução: parte de evidências finitas — exames clínicos, laudos laboratoriais, séries epidemiológicas — para sustentar conclusões gerais, como a afirmação de que o vírus Zika causa microcefalia e outras lesões neurológicas congênitas. Uma vez que dados empíricos finitos nunca oferecem dedução lógica absoluta, subsiste sempre uma margem de erro ao aceitar ou rejeitar uma hipótese científica. A filósofa Heather Douglas (2000, 2009) denomina essa condição estrutural de <strong>risco indutivo</strong>.
+    </p>
+    <p class="body-p">
+      Em situações de incerteza, cientistas e formuladores de políticas públicas enfrentam dois tipos simétricos de erro: o <strong>Erro Tipo I (Falso Positivo)</strong>, que consiste em afirmar um risco ou nexo causal inexistente, e o <strong>Erro Tipo II (Falso Negativo)</strong>, que consiste em rejeitar ou atrasar o reconhecimento de um perigo real. Como reduzir drasticamente um desses erros tende a elevar a probabilidade do outro, estabelecer quanta evidência é suficiente para agir exige avaliar eticamente quais consequências do erro são mais graves para a sociedade (Douglas, 2000).
+    </p>
+
+    <figure class="abnt-figure">
+      <figcaption class="abnt-cap">
+        <strong>Figura 1</strong> – Equilíbrio do risco indutivo entre Erro Tipo I e Erro Tipo II e sua transposição para as mecânicas do jogo
+      </figcaption>
+      <div class="abnt-diagram-box">
+        <svg viewBox="0 0 640 132" width="100%" height="118" role="img" aria-label="Diagrama da balança do risco indutivo entre Erro Tipo I e Erro Tipo II">
+          <rect x="6" y="8" width="214" height="94" rx="4" fill="#f7f7f7" stroke="#000000" stroke-width="1.2"/>
+          <text x="113" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#000000">ERRO TIPO I — FALSO POSITIVO</text>
+          <text x="113" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.8" fill="#000000">Afirmar risco ou causa inexistente.</text>
+          <text x="113" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">Consequências: filas de exames,</text>
+          <text x="113" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">angústia familiar, pressão no orçamento</text>
+          <text x="113" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">e desgaste de credibilidade.</text>
+
+          <rect x="242" y="16" width="156" height="78" rx="4" fill="#e9e9e9" stroke="#000000" stroke-width="1.5"/>
+          <text x="320" y="35" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.3" fill="#000000">LIMIAR DE EVIDÊNCIA</text>
+          <text x="320" y="52" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.4" fill="#000000">Calibrado pelo papel</text>
+          <text x="320" y="66" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="8.6" fill="#000000">INDIRETO dos valores</text>
+          <text x="320" y="81" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" fill="#222222">(Douglas, 2000, 2009)</text>
+
+          <line x1="220" y1="55" x2="242" y2="55" stroke="#000000" stroke-width="1.5"/>
+          <line x1="398" y1="55" x2="420" y2="55" stroke="#000000" stroke-width="1.5"/>
+
+          <rect x="420" y="8" width="214" height="94" rx="4" fill="#f7f7f7" stroke="#000000" stroke-width="1.2"/>
+          <text x="527" y="26" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="9.5" fill="#000000">ERRO TIPO II — FALSO NEGATIVO</text>
+          <text x="527" y="43" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.8" fill="#000000">Ignorar ou atrasar ação sob risco real.</text>
+          <text x="527" y="60" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">Consequências: gestantes desprotegidas,</text>
+          <text x="527" y="74" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">expansão epidêmica e bebês sem</text>
+          <text x="527" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" fill="#222222">estimulação precoce adequada.</text>
+
+          <text x="320" y="121" text-anchor="middle" font-family="Arial, sans-serif" font-size="8.3" font-weight="700" fill="#000000">No jogo, o estudante manipula esse limiar no Prólogo Interativo e na Fita Métrica do Capítulo 4.</text>
+        </svg>
+      </div>
+      <div class="abnt-source">Fonte: Elaborado pelo autor com base em Douglas (2000, 2009).</div>
+    </figure>
+
+    <p class="body-p">
+      A partir desse diagnóstico, Douglas (2009) contesta o tradicional <em>Ideal da Ciência Livre de Valores</em> (<em>Value-Free Ideal</em>), demonstrando que valores não-epistêmicos — éticos, sociais e econômicos — atuam legitimamente em etapas internas da prática científica, tais como a escolha de metodologias, a caracterização de dados ambíguos e o julgamento de suficiência evidencial. Rejeitar a neutralidade absoluta, porém, não implica relativismo. A autora traça uma distinção normativa decisiva:
+    </p>
+    <ol class="abnt-alineas">
+      <li><strong>papel indireto dos valores (legítimo):</strong> valores éticos e sociais ponderam a gravidade das consequências de errar para calibrar o grau de exigência probatória sob incerteza, sem jamais fabricar, ocultar ou distorcer evidências empíricas (Douglas, 2009);</li>
+      <li><strong>papel direto dos valores (ilegítimo):</strong> medo, interesses econômicos, pressões midiáticas ou crenças passam a atuar como substitutos das próprias evidências, levando à aceitação de alegações sem respaldo ou à rejeição de provas robustas (Douglas, 2009).</li>
+    </ol>
+
+    <h2>3 DILEMAS DE RISCO INDUTIVO NO CASO ZIKA–MICROCEFALIA</h2>
+    <p class="body-p">
+      A identificação brasileira de que o vírus Zika atravessa a placenta e provoca a Síndrome Congênita do Zika constituiu um marco científico internacional (BBC Brasil, 2016) marcado por decisões urgentes sob incerteza elevada. O Quadro 1 sintetiza como os oito capítulos do simulador articulam episódios históricos documentados, minijogos investigativos, valores em disputa e a leitura filosófica de Douglas (2000, 2009), incluindo ramificações narrativas reais entre capítulos.
+    </p>
+
+    <div class="abnt-quadro-wrap start-page">
+      <div class="abnt-cap">
+        <strong>Quadro 1</strong> – Articulação entre capítulos do jogo, minijogos interativos, dilemas históricos e análise segundo Heather Douglas
+      </div>
+      <table class="abnt-quadro q-compact">
+        <thead>
+          <tr>
+            <th style="width:17%;">Capítulo e contexto</th>
+            <th style="width:20%;">Atividade interativa na mesa</th>
+            <th style="width:29%;">Dilema de risco indutivo e valores</th>
+            <th style="width:34%;">Leitura filosófica e continuidade no jogo</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cap. 1 (Out/2015)</strong><br>Alerta clínico em Recife (PE)</td>
+            <td>Prontuários neonatais reais (#014, #019, #021) + <em>Triagem do Plantão PE</em> (6 casos)</td>
+            <td>Notificar imediatamente o salto atípico de microcefalia com painel TORCH negativo ou aguardar quatro meses de série estatística fechada?</td>
+            <td>Papel indireto legítimo: diante de dano irreversível, a precaução e a heurística clínica das neuropediatras (Dras. Vanessa e Ana van der Linden) justificam baixar o limiar contra o Erro Tipo II.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 2 (Nov/2015)</strong><br>Campina Grande (PB) e Fiocruz-RJ</td>
+            <td>Relatos entre Lúcia, Adriana, Beatriz e Renato + <em>Bancada RT-PCR</em> (pipetagem e 40 ciclos)</td>
+            <td>Apoiar amniocentese invasiva consentida contra o ceticismo da literatura médica ou manter protocolo conservador?</td>
+            <td>Valores na <em>escolha do método</em> (Douglas, 2000; G1 Paraíba, 2024). A escolha repercute no Cap. 5: se recusada, os laudos e a coletiva adaptam-se refletindo a ausência da contraprova da Fiocruz.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 3 (11/11/2015)</strong><br>Declaração da ESPIN em Brasília</td>
+            <td>Carimbos de valores epistêmicos <em>vs.</em> não-epistêmicos + <em>Cronograma ESPIN</em> (5 meses)</td>
+            <td>Decretar Emergência Nacional antes do verão e da conclusão de estudos de coorte ou preservar o orçamento até prova definitiva?</td>
+            <td>Ação regulatória sob incerteza residual diante de perigo sazonal iminente. O desempenho na simulação do cronograma antecipa ou atrasa a contenção do pico de verão.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 4 (Nov–Dez/2015)</strong><br>Maternidades brasileiras</td>
+            <td><em>Fita Métrica Interativa</em> contínua (29,5 a 34,0 cm) sobre 16 recém-nascidos</td>
+            <td>Adotar corte ≤ 33 cm (alta sensibilidade, muitos falsos positivos), recalibrar para ≤ 32 cm / InterGrowth (OMS) ou restringir a ≤ 30 cm?</td>
+            <td>Exemplo paradigmático de valores na <em>caracterização de dados</em> (Brasil, 2015–2016; Douglas, 2000). A faixa testada na fita destaca visualmente a opção correspondente no painel decisório.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 5 (28/11/2015)</strong><br>Instituto Evandro Chagas e Coletiva</td>
+            <td>Laudo IEC-PA + nota de bastidores + <em>Coletiva Ao Vivo na TV</em> (3 repórteres)</td>
+            <td>Confirmar o elo causal com transparência sobre estudos pendentes em 2016, cravar caso encerrado ou silenciar?</td>
+            <td>Aceitação responsável aliada à transparência epistêmica (Douglas, 2009). A manchete gerada na coletiva e sua credibilidade repercutem diretamente no Cap. 6.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 6 (Fev/2016)</strong><br>Redes sociais, RS e Brasília</td>
+            <td>Carimbos de papel direto <em>vs.</em> indireto + <em>Mesa de Fact-Check</em> (3 boatos virais)</td>
+            <td>Suspender o larvicida piriproxifeno e ceder a boatos sobre vacinas por pressão social ou sustentar evidências com campanha pública?</td>
+            <td>Linha vermelha de Douglas (2009): ceder a boatos configura <em>papel direto ilegítimo</em> e agrava a epidemia; refutá-los com dados geográficos e do PNI preserva a objetividade (Goiás, 2016).</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 7 (Mar–Jun/2016)</strong><br>Orçamento 2016 e Rio 2016</td>
+            <td><em>Orçamento Público 2016</em> (10 fichas) + <em>Matriz Climática Rio</em> (12 meses)</td>
+            <td>Aprovar pacote focalizado mantendo a Rio 2016 no inverno seco, cortar apoio social ou cancelar os Jogos?</td>
+            <td>Proporcionalidade risco-custo e justiça social (Brasil, 2017). A distribuição exata das 10 fichas altera os medidores e personaliza os epílogos de Cadu e Dona Lúcia.</td>
+          </tr>
+          <tr>
+            <td><strong>Cap. 8 (Final 2016+)</strong><br>MERG (PE) e IPESQ (PB)</td>
+            <td><em>Microscópio de Organoides</em> (luz UV e foco viral) + Carta conjunta do IPESQ</td>
+            <td>Garantir BPC, Pensão Especial, saneamento e estudos longitudinais ou desmobilizar após o pico midiático?</td>
+            <td>Síntese democrática de Douglas (2009): ciência autocorretiva contínua (MERG e organoides cerebrais) articulada à proteção social permanente das famílias.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="abnt-source">Fonte: Elaborado pelo autor com base em Douglas (2000, 2009), BBC Brasil (2016), Brasil (2015–2016, 2017), Goiás (2016) e G1 Paraíba (2024).</div>
+    </div>
+
+    <h2>4 CUSTOS REGULATÓRIOS PARA O MINISTÉRIO DA SAÚDE E ÓRGÃOS PÚBLICOS</h2>
+    <p class="body-p">
+      No simulador, o indicador <strong>Orçamento</strong> explicita que gerenciar o risco indutivo em saúde pública envolve escolhas alocativas concretas sob restrição fiscal. Tanto a ação precoce (com risco de falsos positivos) quanto a inação (com risco de falsos negativos irreversíveis) impõem encargos financeiros, operacionais e sociais ao Ministério da Saúde, secretarias estaduais e municipais, Fiocruz, Anvisa e rede de assistência social. O Quadro 2 organiza as quatro frentes principais trabalhadas no jogo.
+    </p>
+
+    <div class="abnt-quadro-wrap">
+      <div class="abnt-cap">
+        <strong>Quadro 2</strong> – Principais frentes de custos regulatórios e socioeconômicos enfrentadas pelos órgãos públicos (2015–2017)
+      </div>
+      <table class="abnt-quadro">
+        <thead>
+          <tr>
+            <th style="width:28%;">Frente regulatória</th>
+            <th style="width:72%;">Impactos financeiros, operacionais e sociais documentados</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Mobilização emergencial e controle vetorial</strong></td>
+            <td>A declaração da ESPIN (11/11/2015) demandou créditos extraordinários, aquisição de larvicidas e kits moleculares de RT-PCR, distribuição de repelentes a gestantes em situação de vulnerabilidade e mobilização de cerca de 220 mil militares na operação <em>Zika Zero</em> (Brasil, 2015–2016).</td>
+          </tr>
+          <tr>
+            <td><strong>2. Sobrecarga diagnóstica e reabilitação</strong></td>
+            <td>A adoção inicial do corte sensível de 33 cm ampliou falsos positivos, pressionando filas de tomografias e ultrassonografias transfontanela, ao mesmo tempo em que exigiu rápida ampliação de centros de estimulação precoce e reabilitação multidisciplinar (Brasil, 2015–2016).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Impacto macroeconômico e proteção social</strong></td>
+            <td>Relatório conjunto do Ministério da Saúde e do PNUD estimou o impacto socioeconômico da epidemia no Brasil em <strong>US$ 4,6 bilhões entre 2015 e 2017</strong>, podendo alcançar valores superiores no longo prazo com perdas de produtividade, concessão de BPC (um salário mínimo mensal) e Pensão Especial vitalícia (Brasil, 2017).</td>
+          </tr>
+          <tr>
+            <td><strong>4. Custos comunicacionais, sociais e diplomáticos</strong></td>
+            <td>Órgãos públicos enfrentaram elevado custo comunicacional para refutar boatos sobre vacinas e piriproxifeno (Goiás, 2016), lidar com a angústia familiar diante de diagnósticos provisórios, enfrentar déficits estruturais de saneamento e responder à pressão internacional quanto à realização da Rio 2016.</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="abnt-source">Fonte: Elaborado pelo autor com base em Brasil (2015–2016, 2017) e Goiás (2016).</div>
+    </div>
+
+    <h2>5 PROPOSTA DE DINÂMICA PEDAGÓGICA PARA O ENSINO MÉDIO</h2>
+    <p class="body-p">
+      A aplicação didática foi planejada para uma aula de 50 minutos (ou sequência de duas aulas quando combinada a debate ampliado), dispensando instalação prévia: basta abrir <code>na-linha-da-incerteza.html</code> em qualquer navegador moderno, com suporte pleno a clique, tela sensível ao toque (alvos mínimos de 44 px) e atalhos de teclado (setas esquerda/direita, barra de espaço para avançar diálogos e teclas 1 a 3 para decisões). Sugere-se a seguinte condução em três etapas:
+    </p>
+    <ol class="abnt-alineas">
+      <li><strong>aquecimento conceitual (8 minutos):</strong> projeção coletiva do <em>Prólogo Interativo</em>, manipulando a gangorra entre Erro Tipo I e Erro Tipo II no debate entre o Prof. Renato e a Dra. Helena para introduzir o conceito de risco indutivo (Douglas, 2000);</li>
+      <li><strong>investigação em duplas (25 minutos):</strong> percurso pelos oito capítulos, incentivando o registro de exemplos no <em>Caderno Filosófico</em> lateral, a realização dos oito minijogos na mesa e a observação de como a omissão na consulta às provas impacta o rigor epistêmico;</li>
+      <li><strong>sistematização e avaliação (17 minutos):</strong> preenchimento da aba <em>Entrega &amp; Reflexão</em> no <em>Dossiê Epistêmico Final</em> (Nome, Turma, Data e resposta dissertativa sobre papel indireto <em>vs.</em> direto dos valores), seguida da comparação coletiva dos perfis gerados e exportação em PDF para avaliação docente.</li>
+    </ol>
+
+    <h2 class="abnt-refs-title">REFERÊNCIAS</h2>
+    <section class="abnt-refs" aria-label="Referências bibliográficas">
+      <p>
+        BBC BRASIL. Relação entre Zika e microcefalia foi uma descoberta brasileira. <strong>BBC News Brasil</strong>, São Paulo, jan. 2016.
+      </p>
+      <p>
+        BRASIL. Ministério da Saúde. Secretaria de Vigilância em Saúde. <strong>Protocolo de vigilância e resposta à ocorrência de microcefalia e/ou alterações do sistema nervoso central (SNC)</strong>. Brasília, DF: Ministério da Saúde, 2015–2016.
+      </p>
+      <p>
+        BRASIL. Ministério da Saúde; PROGRAMA DAS NAÇÕES UNIDAS PARA O DESENVOLVIMENTO (PNUD). <strong>Uma avaliação do impacto socioeconômico do vírus Zika na América Latina e Caribe</strong>: Brasil. Brasília, DF: Ministério da Saúde; PNUD, 2017.
+      </p>
+      <p>
+        DOUGLAS, Heather. Inductive risk and values in science. <strong>Philosophy of Science</strong>, Chicago, v. 67, n. 4, p. 559–579, dez. 2000.
+      </p>
+      <p>
+        DOUGLAS, Heather. <strong>Science, policy, and the value-free ideal</strong>. Pittsburgh: University of Pittsburgh Press, 2009.
+      </p>
+      <p>
+        G1 PARAÍBA. Médica da PB que revelou relação entre Zika vírus e microcefalia relembra bastidores da pesquisa: "me mudou como pessoa". <strong>G1 Paraíba</strong>, Campina Grande, 7 dez. 2024. Entrevista concedida por Adriana Melo.
+      </p>
+      <p>
+        GOIÁS (Estado). Secretaria de Estado da Saúde de Goiás (SES-GO). <strong>Boatos e verdades sobre o Zika vírus e a microcefalia</strong>. Goiânia: SES-GO, 2016.
+      </p>
+    </section>
+  </article>
+</body>
+</html>

@@ -1,4 +1,17 @@
-MIT License
+# Licenciamento Duplo / Dual Licensing
+
+Copyright (c) 2026 Joel João Medeiros Filho
+
+Este repositório utiliza licenciamento duplo para cobrir adequadamente tanto o código-fonte quanto o conteúdo didático, narrativo e acadêmico:
+
+- **Código-fonte** (HTML, CSS e JavaScript em `na-linha-da-incerteza.html` e `documento-moodle.html`): licenciado sob a **MIT License**.
+- **Conteúdo didático, narrativo e acadêmico** (roteiro, diálogos, fichas, ilustrações SVG, textos pedagógicos e `PCC_Risco_Indutivo_Zika_Recurso_Didatico.pdf`): licenciado sob a **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**.
+
+Em ambos os casos, é permitido o uso completo (copiar, distribuir, adaptar, exibir e utilizar para fins educacionais ou comerciais), desde que mantida a atribuição/referência ao autor original.
+
+---
+
+## 1. MIT License (Código-fonte)
 
 Copyright (c) 2026 Joel João Medeiros Filho
 
@@ -19,3 +32,24 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+## 2. Creative Commons Atribuição 4.0 Internacional — CC BY 4.0 (Conteúdo Didático e Acadêmico)
+
+Copyright (c) 2026 Joel João Medeiros Filho
+
+O conteúdo textual, narrativo, pedagógico, visual e documental deste repositório está licenciado sob a licença **Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)**.
+
+Você tem o direito de:
+
+- **Compartilhar** — copiar e redistribuir o material em qualquer suporte ou formato para qualquer fim, mesmo que comercial.
+- **Adaptar** — remixar, transformar e criar a partir do material para qualquer fim, mesmo que comercial.
+
+De acordo com os termos seguintes:
+
+- **Atribuição** — Você deve dar o crédito apropriado ao autor (**Joel João Medeiros Filho**), prover um link para a licença e indicar se mudanças foram feitas. Você deve fazê-lo em qualquer circunstância razoável, mas de nenhuma maneira que sugira que o licenciante apoia você ou o seu uso.
+- **Sem restrições adicionais** — Você não pode aplicar termos jurídicos ou medidas de caráter tecnológico que restrinjam legalmente outros de fazerem algo que a licença permita.
+
+Texto jurídico completo da licença: https://creativecommons.org/licenses/by/4.0/legalcode.pt
+Resumo da licença: https://creativecommons.org/licenses/by/4.0/deed.pt-br
