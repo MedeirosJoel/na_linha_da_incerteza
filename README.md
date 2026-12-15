@@ -40,13 +40,9 @@ O jogo não possui dependências externas, bibliotecas de terceiros nem necessid
    ```
 2. Abra o arquivo [`na-linha-da-incerteza.html`](./na-linha-da-incerteza.html) diretamente em qualquer navegador moderno (Chrome, Firefox, Edge ou Safari), em computador, projetor escolar ou dispositivo móvel.
 
-### 2. Via GitHub Pages (Opcional)
+### 2. Via GitHub Pages 
 
-Caso queira disponibilizar o jogo online para a turma:
-
-1. No repositório do GitHub, acesse **Settings → Pages**.
-2. Em **Source**, selecione a branch principal (`main`) e a pasta raiz (`/root`).
-3. Após a publicação, o jogo estará acessível em `https://<seu-usuario>.github.io/<seu-repositorio>/na-linha-da-incerteza.html`.
+Acesse o link [Na Linha da Incerteza](https://medeirosjoel.github.io/na_linha_da_incerteza/na-linha-da-incerteza.html)
 
 ---
 
